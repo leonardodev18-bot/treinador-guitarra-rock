@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Repertório Rock • Songsterr</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+
+<body>
+  <main class="container container-largo">
+    <nav class="abas">
+      <a href="/" class="aba">Treinador de Acordes & Escalas</a>
+      <a href="/repertorio" class="aba ativa">Repertório Rock</a>
+    </nav>
+
+    <section class="busca-painel">
+      <div class="treinador-topo">
+        <div>
+          <h1 class="treinador-titulo">Repertório Rock</h1>
+          <p class="subtitulo">Busque uma música para abrir a tablatura diretamente no Songsterr e salvar na sua lista
+            de treino</p>
+        </div>
+      </div>
+
+      <form id="form-busca" class="busca-form">
+        <input type="text" id="input-busca"
+          placeholder="Digite o nome da música ou banda (ex: Enter Sandman, Smells Like Teen Spirit, Do I Wanna Know)..."
+          autocomplete="off" required />
+        <button type="submit" class="btn-primario">🔍 Buscar Música</button>
+        <a id="link-songsterr-direto" href="https://www.songsterr.com/" target="_blank" rel="noopener noreferrer"
+          class="btn-secundario" title="Abrir busca diretamente no site do Songsterr">
+          🎸 Ir Direto ao Songsterr ↗
+        </a>
+      </form>
+    </section>
+
+    <section id="bloco-resultados" class="bloco-lista oculto">
+      <div class="sheet-topbar">
+        <div class="sheet-song-meta">
+          <h2 id="titulo-resultados">Resultados da Busca</h2>
+        </div>
+        <div class="sheet-top-acoes">
+          <a id="link-banner-songsterr" href="https://www.songsterr.com/" target="_blank" rel="noopener noreferrer"
+            class="btn-primario btn-compacto">
+            🎸 Abrir busca no Songsterr ↗
+          </a>
+        </div>
+      </div>
+
+      <div id="grid-resultados" class="grid-musicas"></div>
+    </section>
+
+    <section class="bloco-lista">
+      <div class="sheet-topbar">
+        <div class="sheet-song-meta">
+          <h2>Meu Repertório Salvo</h2>
+          <span id="contador-salvas" class="sync-badge">0 músicas</span>
+        </div>
+
+        <div class="filtros-categoria" id="filtros-repertorio">
+          <button type="button" class="filtro-btn ativo" data-status="todos">Todas</button>
+          <button type="button" class="filtro-btn" data-status="Praticando">Praticando</button>
+          <button type="button" class="filtro-btn" data-status="Dominada">Dominadas</button>
+        </div>
+      </div>
+
+      <div id="lista-salva" class="lista-salva"></div>
+    </section>
+  </main>
+
+  <script src="/js/repertorio.js"></script>
+</body>
+
+</html>

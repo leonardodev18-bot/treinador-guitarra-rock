@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Treinador de Acordes & Escalas • Guitarra Rock</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+
+<body>
+  <main class="container container-largo">
+    <nav class="abas">
+      <a href="/" class="aba ativa">Treinador de Acordes & Escalas</a>
+      <a href="/repertorio" class="aba">Repertório Rock</a>
+    </nav>
+
+    <section class="treinador-painel">
+      <div class="treinador-topo">
+        <div>
+          <h1 id="item-nome" class="treinador-titulo">C</h1>
+          <p id="item-subtitulo" class="subtitulo">Acorde Aberto • X 3 2 0 1 0</p>
+        </div>
+
+        <div class="treinador-topo-direita">
+          <div class="filtros-categoria" id="filtros-categoria">
+            <button type="button" class="filtro-btn ativo" data-cat="todos">Todos</button>
+            <button type="button" class="filtro-btn" data-cat="maior">Maiores</button>
+            <button type="button" class="filtro-btn" data-cat="menor">Menores</button>
+            <button type="button" class="filtro-btn" data-cat="power">Power Chords (5)</button>
+            <button type="button" class="filtro-btn" data-cat="pentatonica-maior">Pentatônicas Maiores</button>
+            <button type="button" class="filtro-btn" data-cat="pentatonica-menor">Pentatônicas Menores</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="fretboard-wrapper">
+        <div id="fretboard-diagram" class="fretboard-diagram" title="Clique no braço para ouvir novamente"></div>
+        <div id="fretboard-oculto-aviso" class="fretboard-oculto-aviso oculto">
+          <div id="acorde-gigante-cifra" class="acorde-gigante-cifra">C</div>
+          <p id="acorde-gigante-nome" class="acorde-gigante-nome">Acorde Aberto</p>
+          <small>Clique em <strong>Mostrar Ajuda (H)</strong> para ver o braço</small>
+        </div>
+      </div>
+
+      <div class="treinador-controles">
+        <div class="controles-grupo">
+          <button type="button" id="btn-som" class="btn-secundario toggle-ativo"
+            title="Ativar ou desativar o áudio (Atalho: M)">🔊 Som: ON (M)</button>
+          <button type="button" id="btn-aleatorio" class="btn-secundario toggle-desativado"
+            title="Ativar ou desativar troca aleatória (Atalho: R)">🎲 Aleatório: OFF (R)</button>
+          <button type="button" id="btn-ajuda" class="btn-secundario"
+            title="Esconder ou mostrar o diagrama do acorde (Atalho: H)">🙈 Esconder Ajuda (H)</button>
+        </div>
+
+        <div class="timer-box">
+          <label for="input-intervalo" class="timer-label">Troca automática (s):</label>
+          <input type="number" id="input-intervalo" class="input-tempo-manual" min="1" max="300" value="5"
+            title="Digite o tempo em segundos" />
+          <span id="timer-display" class="timer-display">5s</span>
+          <button type="button" id="btn-timer-toggle" class="btn-secundario"
+            title="Iniciar ou pausar treino (Tecla Espaço)">▶ Iniciar Treino (Espaço)</button>
+        </div>
+      </div>
+
+      <div id="grade-itens" class="grade-itens"></div>
+    </section>
+  </main>
+
+  <script src="/js/treinador.js"></script>
+</body>
+
+</html>
