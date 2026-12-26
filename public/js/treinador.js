@@ -409,7 +409,7 @@ function renderizarBraco() {
 
   itemNome.textContent = item.nome;
   if (diagramaOculto) {
-    itemSubtitulo.textContent = `${item.desc} • Diagrama oculto`;
+    itemSubtitulo.textContent = 'Diagrama oculto';
   } else if (item.cordas) {
     const cifras = item.cordas.slice().reverse().map((v) => (v === null ? 'X' : v)).join(' ');
     itemSubtitulo.textContent = `${item.desc} • ${cifras}`;
@@ -419,7 +419,8 @@ function renderizarBraco() {
 
   acordeGiganteCifra.textContent = item.nome;
   acordeGiganteCifra.classList.toggle('texto-longo', item.nome.length > 8);
-  acordeGiganteNome.textContent = item.desc;
+  acordeGiganteNome.textContent = diagramaOculto ? '' : item.desc;
+  acordeGiganteNome.classList.toggle('oculto', diagramaOculto);
 
   const pestana = obterPestana(item);
   const casasMarcadas = [3, 5, 7, 9, 12, 15];
@@ -463,7 +464,7 @@ function renderizarBraco() {
       (el, idx) => `
       <button type="button" class="item-chip ${idx === indiceAtual ? 'ativo' : ''}" onclick="selecionarItem(${idx})">
         <strong>${el.nome}</strong>
-        <small>${el.desc}</small>
+        ${diagramaOculto ? '' : `<small>${el.desc}</small>`}
       </button>
     `
     )
